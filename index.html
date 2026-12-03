@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Varsha Boutique | Digital Storefront Preview</title>
+  <style>
+    :root {
+      --primary: #6b1d2f;
+      --primary-dark: #4d1220;
+      --gold: #c69c53;
+      --bg: #fdfaf7;
+      --card: #ffffff;
+      --text: #221c1d;
+      --muted: #6e6264;
+      --border: #eadfd7;
+      --wa: #1f9d55;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    /* Preview Banner */
+    .preview-bar {
+      background: #1e191a;
+      color: #f8e7c9;
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 12px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 24px 18px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #f4d9a3;
+      margin-bottom: 6px;
+    }
+    header h1 { font-size: 24px; font-weight: 700; letter-spacing: 0.4px; }
+    header p.tagline { font-size: 13px; color: #f3e8ea; margin-top: 6px; }
+    header p.loc { font-size: 12px; color: #e6c68a; margin-top: 8px; }
+
+    /* Search & Filter */
+    .controls { max-width: 960px; margin: 18px auto 10px; padding: 0 16px; }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid */
+    .grid {
+      max-width: 960px;
+      margin: 12px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img-wrap { position: relative; height: 270px; background: #f2eae4; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(77, 18, 32, 0.9);
+      color: #f8e7c9;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .card-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+    .price { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+
+    .option-label { font-size: 11.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .swatches, .sizes { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+    .swatch {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #ccc; cursor: pointer;
+    }
+    .swatch.selected { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.1); }
+    .size-pill {
+      padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 12px; cursor: pointer; background: #faf7f5;
+    }
+    .size-pill.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .wa-btn {
+      margin-top: auto;
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Stitching Estimator */
+    .estimator {
+      max-width: 960px;
+      margin: 26px auto 0;
+      padding: 0 16px;
+    }
+    .est-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .est-box h2 { font-size: 18px; color: var(--primary); margin-bottom: 4px; }
+    .est-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .est-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    select {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13.5px;
+    }
+    .est-result {
+      background: #fdf6ec;
+      border: 1px dashed var(--gold);
+      padding: 12px;
+      border-radius: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .est-price { font-size: 18px; font-weight: 700; color: var(--primary); }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 0 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer strong { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <div class="preview-bar">
+    ✨ Sample Storefront Preview prepared for <strong>The Varsha Boutique, Madurai</strong>
+  </div>
+
+  <header>
+    <div class="brand-tag">Madurai Exclusive Storefront</div>
+    <h1>The Varsha Boutique</h1>
+    <p class="tagline">Ethnic • Festive • Everyday Elegance</p>
+    <p class="loc">📍 Lady Doak College Road, Chinna Chokikulam, Madurai</p>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search kurtis, festive sets, ethnic wear..." onkeyup="renderProducts()" />
+    <div class="filters">
+      <button class="filter-btn active" onclick="setCategory('All', this)">All Collections</button>
+      <button class="filter-btn" onclick="setCategory('Ethnic', this)">Ethnic</button>
+      <button class="filter-btn" onclick="setCategory('Festive', this)">Festive</button>
+      <button class="filter-btn" onclick="setCategory('Everyday', this)">Everyday</button>
+    </div>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+
+  <div class="estimator">
+    <div class="est-box">
+      <h2>Custom Stitching & Alteration Estimator</h2>
+      <p>Check estimated tailoring charges & book a fitting slot at our Chinna Chokikulam studio.</p>
+      <div class="est-row">
+        <select id="stitchType" onchange="updateEstimate()">
+          <option value="650">Designer Blouse (Lining)</option>
+          <option value="1450">Bridal Aari / Maggam Blouse</option>
+          <option value="850">Custom Salwar / Kurti Set</option>
+          <option value="350">Ready-to-Wear Size Alteration</option>
+        </select>
+        <select id="deliverySpeed" onchange="updateEstimate()">
+          <option value="0">Standard (5–7 Days)</option>
+          <option value="250">Express (48 Hours)</option>
+        </select>
+      </div>
+      <div class="est-result">
+        <span>Estimated Stitching Total:</span>
+        <span class="est-price" id="estTotal">₹650</span>
+      </div>
+      <button class="wa-btn" onclick="bookStitching()">📲 Enquire Stitching on WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>The Varsha Boutique</strong> • Chinna Chokikulam, Madurai 625002</p>
+    <p style="margin-top:4px;">Storefront Demo by <strong>@boutique.webcraft</strong></p>
+  </footer>
+
+  <script>
+    // Replace with Varsha Boutique's WhatsApp number once they share it (e.g., "919876543210")
+    const STORE_WHATSAPP = "919876543210";
+
+    const products = [
+      {
+        id: 1,
+        name: "Zari Embroidered Festive Ensemble",
+        category: "Festive",
+        price: 2490,
+        desc: "Rich festive ethnic wear with intricate detailing for celebrations and gatherings.",
+        image: "images/Demo1.jpeg",
+        colors: [
+          { name: "Maroon", hex: "#6b1d2f" },
+          { name: "Emerald", hex: "#1b5e3a" },
+          { name: "Mustard", hex: "#c88a1e" }
+        ],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 2,
+        name: "Traditional Ethnic Wear Set",
+        category: "Ethnic",
+        price: 1750,
+        desc: "Classic ethnic styling designed for comfortable all-day wear and festive occasions.",
+        image: "images/Demo2.jpeg",
+        colors: [
+          { name: "Teal Blue", hex: "#1e5f74" },
+          { name: "Coral", hex: "#d95d4c" }
+        ],
+        sizes: ["M", "L", "XL", "XXL"]
+      },
+      {
+        id: 3,
+        name: "Everyday Elegance Kurti Set",
+        category: "Everyday",
+        price: 980,
+        desc: "Lightweight, breathable outfit suited for daily wear, college, and office.",
+        image: "images/Demo3.jpeg",
+        colors: [
+          { name: "Peach", hex: "#e89f88" },
+          { name: "Sage", hex: "#7c9473" },
+          { name: "Ivory", hex: "#e6dcc8" }
+        ],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 4,
+        name: "Festive Silk & Zari Collection",
+        category: "Festive",
+        price: 3150,
+        desc: "Statement festive outfit crafted for special events and family functions.",
+        image: "images/Demo4.jpeg",
+        colors: [
+          { name: "Royal Wine", hex: "#581845" },
+          { name: "Navy", hex: "#1d2d50" }
+        ],
+        sizes: ["S", "M", "L"]
+      }
+    ];
+
+    let currentCategory = "All";
+    const selectedState = {};
+    products.forEach(p => {
+      selectedState[p.id] = { color: p.colors[0].name, size: p.sizes[0] };
+    });
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function selectColor(id, colorName) {
+      selectedState[id].color = colorName;
+      renderProducts();
+    }
+
+    function selectSize(id, sizeName) {
+      selectedState[id].size = sizeName;
+      renderProducts();
+    }
+
+    function orderWhatsApp(id) {
+      const p = products.find(item => item.id === id);
+      const sel = selectedState[id];
+      const msg = `Hi The Varsha Boutique! I'd like to enquire about:\n\n• *Outfit:* ${p.name}\n• *Category:* ${p.category}\n• *Shade:* ${sel.color}\n• *Size:* ${sel.size}\n• *Price:* ₹${p.price}\n\nIs this available?`;
+      window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function updateEstimate() {
+      const base = parseInt(document.getElementById("stitchType").value);
+      const extra = parseInt(document.getElementById("deliverySpeed").value);
+      document.getElementById("estTotal").innerText = "₹" + (base + extra);
+    }
+
+    function bookStitching() {
+      const typeEl = document.getElementById("stitchType");
+      const speedEl = document.getElementById("deliverySpeed");
+      const total = document.getElementById("estTotal").innerText;
+      const msg = `Hi The Varsha Boutique! I'd like to enquire about Custom Stitching:\n\n• *Service:* ${typeEl.options[typeEl.selectedIndex].text}\n• *Timeline:* ${speedEl.options[speedEl.selectedIndex].text}\n• *Estimated Total:* ${total}`;
+      window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter(p =>
+        (currentCategory === "All" || p.category === currentCategory) &&
+        (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+      );
+
+      grid.innerHTML = filtered.map(p => {
+        const sel = selectedState[p.id];
+        return `
+          <div class="card">
+            <div class="card-img-wrap">
+              <span class="badge">${p.category}</span>
+              <img src="${p.image}" alt="${p.name}" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">${p.name}</div>
+              <div class="card-desc">${p.desc}</div>
+              <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
+
+              <div class="option-label">Shade: <strong>${sel.color}</strong></div>
+              <div class="swatches">
+                ${p.colors.map(c => `
+                  <span class="swatch ${sel.color === c.name ? 'selected' : ''}"
+                        style="background:${c.hex}"
+                        title="${c.name}"
+                        onclick="selectColor(${p.id}, '${c.name}')"></span>
+                `).join("")}
+              </div>
+
+              <div class="option-label">Select Size:</div>
+              <div class="sizes">
+                ${p.sizes.map(s => `
+                  <span class="size-pill ${sel.size === s ? 'selected' : ''}"
+                        onclick="selectSize(${p.id}, '${s}')">${s}</span>
+                `).join("")}
+              </div>
+
+              <button class="wa-btn" onclick="orderWhatsApp(${p.id})">📲 Order on WhatsApp</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderProducts();
+  </script>
+</body>
+  </html>
+  
