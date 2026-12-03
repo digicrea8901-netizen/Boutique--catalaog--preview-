@@ -141,7 +141,7 @@
       cursor: pointer;
     }
 
-    /* Stitching Estimator */
+    /* Stitching & Custom Request */
     .estimator {
       max-width: 960px;
       margin: 26px auto 0;
@@ -157,19 +157,17 @@
     .est-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .est-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     select {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13.5px;
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13.5px; background: #fff;
     }
-    .est-result {
+    .est-note {
       background: #fdf6ec;
       border: 1px dashed var(--gold);
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 12.5px;
+      color: var(--text);
       margin-bottom: 12px;
     }
-    .est-price { font-size: 18px; font-weight: 700; color: var(--primary); }
 
     footer {
       text-align: center;
@@ -208,25 +206,24 @@
 
   <div class="estimator">
     <div class="est-box">
-      <h2>Custom Stitching & Alteration Estimator</h2>
-      <p>Check estimated tailoring charges & book a fitting slot at our Chinna Chokikulam studio.</p>
+      <h2>Custom Stitching & Fitting Enquiry</h2>
+      <p>Select your requirement and timeline to check availability & pricing with the boutique.</p>
       <div class="est-row">
-        <select id="stitchType" onchange="updateEstimate()">
-          <option value="650">Designer Blouse (Lining)</option>
-          <option value="1450">Bridal Aari / Maggam Blouse</option>
-          <option value="850">Custom Salwar / Kurti Set</option>
-          <option value="350">Ready-to-Wear Size Alteration</option>
+        <select id="stitchType">
+          <option value="Designer Blouse Stitching">Designer Blouse Stitching</option>
+          <option value="Bridal / Festive Blouse Work">Bridal / Festive Blouse Work</option>
+          <option value="Custom Salwar / Kurti Set">Custom Salwar / Kurti Set</option>
+          <option value="Size Alteration / Fitting">Size Alteration / Fitting</option>
         </select>
-        <select id="deliverySpeed" onchange="updateEstimate()">
-          <option value="0">Standard (5–7 Days)</option>
-          <option value="250">Express (48 Hours)</option>
+        <select id="deliverySpeed">
+          <option value="Standard Timeline">Standard Timeline</option>
+          <option value="Priority / Event Date">Priority / Event Date</option>
         </select>
       </div>
-      <div class="est-result">
-        <span>Estimated Stitching Total:</span>
-        <span class="est-price" id="estTotal">₹650</span>
+      <div class="est-note">
+        Final stitching charges & delivery dates are shared directly on WhatsApp based on design and work details.
       </div>
-      <button class="wa-btn" onclick="bookStitching()">📲 Enquire Stitching on WhatsApp</button>
+      <button class="wa-btn" onclick="bookStitching()">📲 Request Stitching Quote on WhatsApp</button>
     </div>
   </div>
 
@@ -293,6 +290,32 @@
           { name: "Navy", hex: "#1d2d50" }
         ],
         sizes: ["S", "M", "L"]
+      },
+      {
+        id: 5,
+        name: "Handcrafted Ethnic Kurta Ensemble",
+        category: "Ethnic",
+        price: 1590,
+        desc: "Graceful ethnic silhouette with refined styling for daytime outings and festivities.",
+        image: "images/Demo5.jpeg",
+        colors: [
+          { name: "Plum", hex: "#6e2c52" },
+          { name: "Olive", hex: "#5c6b3c" }
+        ],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 6,
+        name: "Soft Daily Wear Ethnic Top",
+        category: "Everyday",
+        price: 890,
+        desc: "Easy-to-wear everyday piece offering comfort and clean styling all day long.",
+        image: "images/Demo6.jpeg",
+        colors: [
+          { name: "Rose", hex: "#c96a7a" },
+          { name: "Sand", hex: "#cbb799" }
+        ],
+        sizes: ["M", "L", "XL"]
       }
     ];
 
@@ -322,21 +345,14 @@
     function orderWhatsApp(id) {
       const p = products.find(item => item.id === id);
       const sel = selectedState[id];
-      const msg = `Hi The Varsha Boutique! I'd like to enquire about:\n\n• *Outfit:* ${p.name}\n• *Category:* ${p.category}\n• *Shade:* ${sel.color}\n• *Size:* ${sel.size}\n• *Price:* ₹${p.price}\n\nIs this available?`;
+      const msg = `Hi The Varsha Boutique! I'd like to enquire about:\n\n• *Outfit:* ${p.name}\n• *Category:* ${p.category}\n• *Shade:* ${sel.color}\n• *Size:* ${sel.size}\n• *Listed Price:* ₹${p.price}\n\nIs this available?`;
       window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    function updateEstimate() {
-      const base = parseInt(document.getElementById("stitchType").value);
-      const extra = parseInt(document.getElementById("deliverySpeed").value);
-      document.getElementById("estTotal").innerText = "₹" + (base + extra);
-    }
-
     function bookStitching() {
-      const typeEl = document.getElementById("stitchType");
-      const speedEl = document.getElementById("deliverySpeed");
-      const total = document.getElementById("estTotal").innerText;
-      const msg = `Hi The Varsha Boutique! I'd like to enquire about Custom Stitching:\n\n• *Service:* ${typeEl.options[typeEl.selectedIndex].text}\n• *Timeline:* ${speedEl.options[speedEl.selectedIndex].text}\n• *Estimated Total:* ${total}`;
+      const service = document.getElementById("stitchType").value;
+      const timeline = document.getElementById("deliverySpeed").value;
+      const msg = `Hi The Varsha Boutique! I'd like a quote for:\n\n• *Service:* ${service}\n• *Timeline:* ${timeline}\n\nPlease share charges and availability.`;
       window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -389,5 +405,4 @@
     renderProducts();
   </script>
 </body>
-  </html>
-  
+</html>
