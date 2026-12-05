@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Carousel Showcase Slides</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: #181415;
+      color: #221c1d;
+      padding: 20px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* 4:5 Instagram Portrait Slide Frame */
+    .slide {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      background: #fdf8f3;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      border: 1px solid #eadfd7;
+    }
+
+    .slide-top {
+      background: linear-gradient(135deg, #4d1220, #6b1d2f);
+      color: #fff;
+      padding: 16px 18px;
+      border-bottom: 3px solid #c69c53;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slide-kicker {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: #f4d9a3;
+      font-weight: 700;
+    }
+    .slide-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .slide-num {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff8ea;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .slide-body {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .showcase-card {
+      background: #ffffff;
+      border: 1px solid #eadfd7;
+      border-radius: 14px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .showcase-img {
+      flex: 1;
+      min-height: 190px;
+      background: #f2eae4;
+      position: relative;
+    }
+    .showcase-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .tag-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #4d1220;
+      color: #f8e7c9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .showcase-info {
+      padding: 12px 14px;
+    }
+    .item-name { font-size: 15px; font-weight: 700; color: #221c1d; }
+    .item-sub { font-size: 12px; color: #6e6264; margin-top: 2px; }
+    .item-price { font-size: 16px; font-weight: 700; color: #6b1d2f; margin-top: 6px; }
+
+    .feature-box {
+      background: #fdf3e4;
+      border-left: 3px solid #c69c53;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #221c1d;
+    }
+
+    .slide-footer {
+      padding: 10px 18px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #6e6264;
+      border-top: 1px solid #efe5dc;
+      background: #fffdf9;
+    }
+    .slide-footer strong { color: #6b1d2f; }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="slide-kicker">Mobile Storefront UI</div>
+        <div class="slide-title">Boutique Catalog Layout</div>
+      </div>
+      <span class="slide-num">01 / 04</span>
+    </div>
+    <div class="slide-body">
+      <div class="showcase-card">
+        <div class="showcase-img">
+          <span class="tag-pill">Festive Collection</span>
+          <img src="images/Demo1.jpeg" alt="Festive Ensemble" />
+        </div>
+        <div class="showcase-info">
+          <div class="item-name">Zari Embroidered Festive Ensemble</div>
+          <div class="item-sub">Category badges • Price clarity • Shade & size ready</div>
+          <div class="item-price">₹2,490</div>
+        </div>
+      </div>
+      <div class="feature-box">
+        Built for mobile shoppers to browse collections cleanly instead of digging through long chat threads.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Hosted on GitHub Pages</span>
+      <strong>@boutique.webcraft</strong>
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="slide-kicker">Catalog Book View</div>
+        <div class="slide-title">Page-by-Page Lookbook</div>
+      </div>
+      <span class="slide-num">02 / 04</span>
+    </div>
+    <div class="slide-body">
+      <div class="showcase-card">
+        <div class="showcase-img">
+          <span class="tag-pill">Page Flip Experience</span>
+          <img src="images/Demo2.jpeg" alt="Ethnic Wear Set" />
+        </div>
+        <div class="showcase-info">
+          <div class="item-name">Traditional Ethnic Wear Set</div>
+          <div class="item-sub">Prev / Next page flow • Focused single-outfit view</div>
+          <div class="item-price">₹1,750</div>
+        </div>
+      </div>
+      <div class="feature-box">
+        Weekly feature idea: flip through curated lookbook pages like a digital fashion booklet.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Mobile-First HTML / CSS / JS</span>
+      <strong>@boutique.webcraft</strong>
+    </div>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="slide-kicker">Everyday Edit</div>
+        <div class="slide-title">Clean Daily Wear Cards</div>
+      </div>
+      <span class="slide-num">03 / 04</span>
+    </div>
+    <div class="slide-body">
+      <div class="showcase-card">
+        <div class="showcase-img">
+          <span class="tag-pill">Everyday</span>
+          <img src="images/Demo3.jpeg" alt="Everyday Kurti Set" />
+        </div>
+        <div class="showcase-info">
+          <div class="item-name">Everyday Elegance Kurti Set</div>
+          <div class="item-sub">Easy filtering • Clear descriptions • Quick mobile load</div>
+          <div class="item-price">₹980</div>
+        </div>
+      </div>
+      <div class="feature-box">
+        Helps boutiques organize everyday kurtis, festive sets, and custom orders in one link.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Fast Browser Preview</span>
+      <strong>@boutique.webcraft</strong>
+    </div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="slide-kicker">Direct Conversion</div>
+        <div class="slide-title">One-Tap WhatsApp Enquiry</div>
+      </div>
+      <span class="slide-num">04 / 04</span>
+    </div>
+    <div class="slide-body">
+      <div class="showcase-card">
+        <div class="showcase-img">
+          <span class="tag-pill">WhatsApp Ready</span>
+          <img src="images/Demo4.jpeg" alt="Festive Silk Collection" />
+        </div>
+        <div class="showcase-info">
+          <div class="item-name">Festive Silk & Zari Collection</div>
+          <div class="item-sub">Pre-filled outfit details • Faster buyer replies</div>
+          <div class="item-price">₹3,150</div>
+        </div>
+      </div>
+      <div class="feature-box">
+        Every outfit card and lookbook page connects directly to structured WhatsApp enquiries.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Live Demo Link in Bio</span>
+      <strong>@boutique.webcraft</strong>
+    </div>
+  </section>
+
+</body>
+</html>
